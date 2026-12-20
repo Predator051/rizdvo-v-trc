@@ -187,6 +187,55 @@ body.f .blk.mine{box-shadow:inset 0 0 0 2px var(--acc)}
 <p class="end">Кінець сценарію</p>
 </main>
 
+<script id="scenario-refresh">
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  // Capture the scenario before the reader controls change its classes.
+  const main = document.getElementById('m');
+  if (!main) return;
+  const markup = main.innerHTML;
+  const assets = doc => [...doc.querySelectorAll('style, script, link[rel="stylesheet"]')]
+    .map(node => node.outerHTML).join('\n');
+  let signature, lastCheck = -Infinity, pending = false;
+  async function check() {
+    if (!signature || pending || document.visibilityState === 'hidden' ||
+        Date.now() - lastCheck < 2000) return;
+    lastCheck = Date.now();
+    pending = true;
+    const url = new URL(location.href);
+    const refreshTime = Number(url.searchParams.get('_fresh'));
+    if (refreshTime && Date.now() - refreshTime < 15000) {
+      pending = false;
+      return;
+    }
+    url.searchParams.delete('v');
+    url.searchParams.set('_fresh', String(Date.now()));
+    try {
+      const response = await fetch(url, {cache:'no-store', credentials:'same-origin'});
+      if (!response.ok || new URL(response.url).origin !== location.origin) return;
+      const fresh = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const next = fresh.getElementById('m');
+      if (!next || !fresh.getElementById('scenario-refresh')) return;
+      if (next.innerHTML !== markup || assets(fresh) !== signature) {
+        url.hash = location.hash;
+        location.replace(url.href);
+      }
+    } catch (_) {
+      // If offline, keep the readable copy and retry when the tab returns.
+    } finally {
+      pending = false;
+    }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    signature = assets(document);
+    check();
+  }, {once:true});
+  addEventListener('pageshow', event => { if (event.persisted) check(); });
+  document.addEventListener('visibilitychange', check);
+  addEventListener('online', check);
+})();
+</script>
+
 <script>
 {
 const root=document.documentElement,b=document.body;
