@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Різдво в ТРЦ — сценарій</title>
+<meta name="claude:search" content="Сценарій різдвяного виступу в торговому центрі, зручний для читання з телефона. Сім пісень, декламація, три читання з Євангелія від Луки, слово з молитвою та прощання, з позначками, хто читає. Темно-зелена сторінка з кнопками розміру шрифту та підсвіткою частин одного читця, схожа на суфлерський лист.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d2620);--ink:light-dark(#14231e,#f1efe8);--mute:light-dark(#5b6b65,#a9b8b1);--line:light-dark(#dfe6e2,#244238);--card:light-dark(#f3f7f4,#12302a);--acc:light-dark(#c42d32,#ff6b62);--gold:light-dark(#8a6400,#f2c94c);--fs:19px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0d2620;color:#f1efe8;padding:28px 18px 22px;position:relative;overflow:hidden}
+header .in{max-width:720px;margin:0 auto;position:relative}
+header svg{position:absolute;right:-30px;top:-10px;width:190px;opacity:.9}
+header p{margin:0;color:#f2c94c;font-weight:700;font-size:14px}
+header h1{font-size:40px;line-height:1.05;margin:6px 0 10px;font-weight:800;max-width:11ch}
+header .sum{color:#c9d6d0;font-size:15px;max-width:34ch}
+</style>
+<header>
+<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#f2c94c" stroke-linecap="round"><path d="M120 20v70M85 55h70M95 30l50 50M145 30l-50 50" stroke-width="5"/><circle cx="120" cy="55" r="9" fill="#f2c94c" stroke="none"/></g><g fill="#f1efe8" opacity=".5"><circle cx="40" cy="120" r="2"/><circle cx="70" cy="150" r="1.6"/><circle cx="170" cy="130" r="2"/><circle cx="150" cy="170" r="1.4"/><circle cx="20" cy="70" r="1.4"/></g></svg>
+<div class="in">
+<p>Сценарій</p>
+<h1>Різдво в ТРЦ</h1>
+<div class="sum">7 пісень · 3 читання з Луки 2 · ведучі Анатолій і Олексій</div>
+</div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:720px;margin:0 auto;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bar button{font:700 14px Manrope,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar button:focus-visible,.nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sp{flex:1}
+.nav{display:flex;gap:6px;padding-bottom:2px;scrollbar-width:none}
+.nav a{display:flex;align-items:center;justify-content:center;min-width:40px;height:36px;padding:0 10px;border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.nav a.on{background:var(--ink);color:var(--bg)}
+</style>
+<div class="bar"><div class="in">
+<div class="row">
+<button id="who-all" aria-pressed="true" data-who="">Усі</button>
+<button id="who-a" aria-pressed="false" data-who="Анатолій">Анатолій</button>
+<button id="who-o" aria-pressed="false" data-who="Олексій">Олексій</button>
+<span class="sp"></span>
+<button id="fs-dn" aria-label="Менший шрифт">A−</button>
+<button id="fs-up" aria-label="Більший шрифт">A+</button>
+</div>
+<nav class="nav scroll" id="nav"></nav>
+</div></div>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:8px 16px 60px}
+.song{display:flex;gap:14px;align-items:flex-start;padding:22px 0 14px;border-top:1px solid var(--line);margin-top:18px}
+.song:first-child{border-top:0;margin-top:0}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.song h2{margin:0;font-size:24px;line-height:1.15;font-weight:800}
+.song .note{color:var(--mute);font-size:14px;margin-top:3px}
+.blk{background:var(--card);border-radius:14px;padding:16px 16px 18px;margin:10px 0;transition:opacity .2s}
+.blk .hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:10px}
+.blk .kind{font-weight:800;font-size:15px}
+.blk .who{font-weight:800;font-size:15px;color:var(--acc)}
+.blk .cue{font-size:13px;color:var(--mute)}
+.txt{font:var(--fs)/1.6 Literata,Georgia,serif}
+.txt p{margin:0 0 .7em}
+.txt p:last-child{margin-bottom:0}
+.ref{font:700 14px Manrope,sans-serif;color:var(--gold);margin-bottom:6px}
+.v sup{font:700 .6em Manrope,sans-serif;color:var(--mute);margin-right:4px;vertical-align:.45em}
+.st{margin:0 0 1em;white-space:pre-line}
+.all{font-weight:600;color:var(--gold)}
+.all b{font:800 .8em Manrope,sans-serif;color:var(--mute);margin-right:6px}
+.call{font-weight:600}
+.dir{font:italic 500 .85em Manrope,sans-serif;color:var(--mute);border-left:3px solid var(--gold);padding-left:10px}
+.blank{background:light-dark(#fff2b8,#4a3d0f);border-radius:4px;padding:0 4px}
+body.f .blk:not(.mine){opacity:.35}
+body.f .blk.mine{box-shadow:inset 0 0 0 2px var(--acc)}
+.end{text-align:center;color:var(--mute);font-size:14px;margin-top:40px}
+</style>
+<main id="m">
+
+<section class="song" id="s1"><div class="num">1</div><div><h2>Добрий вечір тобі</h2><div class="note">а капела, флешмоб: тихо 1–2 голоси з різних боків, потім усі</div></div></section>
+
+<div class="blk" data-who="Анатолій"><div class="hd"><span class="kind">Вітання</span><span class="who">Анатолій</span></div><div class="txt">
+<p>Добрий вечір! Ми — <span class="blank">[назва]</span>, і ми хочемо подарувати вам кілька хвилин справжнього Різдва. Зупиніться з нами ненадовго.</p>
+<p>І маленьке прохання: коли почуєте «Христос народився!», відповідайте разом з нами: «Славімо Його!» Спробуймо?</p>
+<p class="call">Христос народився!</p>
+<p class="all"><b>Усі:</b>Славімо Його!</p>
+</div></div>
+
+<section class="song" id="s2"><div class="num">2</div><div><h2>Земле, радій</h2><div class="note">гітара, ф-но</div></div></section>
+
+<div class="blk" data-who="Анатолій"><div class="hd"><span class="kind">Декламація</span><span class="who">Анатолій</span></div><div class="txt">
+<p class="st">Над світом довго ніч стояла,
+І люд у темряві ходив,
+Земля від туги завмирала,
+Чекаючи небесних див.</p>
+<p class="st">Та в ніч святу, коли все спало,
+Зійшов на землю Сам Господь:
+І Слово вічне тілом стало,
+Прийнявши нашу кров і плоть.</p>
+<p class="st">Не в пишнім залі, не в короні,
+А в бідних яслах, між тварин,
+Творець, що світ трима в долоні,
+Прийшов до нас як людський Син.</p>
+<p class="st">Він — Світло, що у тьмі сіяє,
+Його не переможе тьма.
+Він кожне серце зігріває,
+Де біль, і холод, і зима.</p>
+<p class="st">Тож нині, з небом і землею,
+Звістімо радість цю усім!
+Промовмо серцем і душею,
+Хай чує кожен, кожен дім:</p>
+<p class="call">— Христос народився!</p>
+<p class="all"><b>Усі:</b>Славімо Його!</p>
+</div></div>
+
+<div class="blk" data-who="Олексій"><div class="hd"><span class="kind">Читання 1</span><span class="who">Олексій</span><span class="cue">тихо гітара</span></div><div class="txt">
+<p>Послухайте, як про це розповідає Біблія. Євангеліє від Луки.</p>
+<div class="ref">Луки 2:1–7</div>
+<p class="v"><sup>1</sup>На той час вийшов наказ Августа цезаря провести перепис населення по всій Римській імперії.</p>
+<p class="v"><sup>2</sup>То був найперший перепис, й проводився він, коли Кириній був губернатором Сирії.</p>
+<p class="v"><sup>3</sup>Усі люди пішли реєструватися, і кожен пішов до свого рідного міста.</p>
+<p class="v"><sup>4</sup>Тож Йосип також вирушив з Назарета Ґалилейського, де він жив, до Юдеї, до Давидового міста, яке зветься Віфлеємом, оскільки він походив з родини Давидових нащадків.</p>
+<p class="v"><sup>5</sup>Він узяв з собою Марію, тому що був заручений з нею; у той час вона вже чекала дитину.</p>
+<p class="v"><sup>6–7</sup>Так сталося, що поки вони були там, настав строк Марії стати матір’ю, і вона народила свого першого Сина. Сповивши Дитину у полотно, Марія поклала Його в ясла, оскільки в заїжджому дворі вільних місць не було.</p>
+</div></div>
+
+<section class="song" id="s3"><div class="num">3</div><div><h2>Небо і земля</h2></div></section>
+
+<div class="blk" data-who="Анатолій"><div class="hd"><span class="kind">Читання 2</span><span class="who">Анатолій</span><span class="cue">тихо гітара</span></div><div class="txt">
+<div class="ref">Луки 2:8–14</div>
+<p class="v"><sup>8</sup>Кілька пастухів тієї місцевості лишилися на ніч у чистім полі стерегти свої отари.</p>
+<p class="v"><sup>9</sup>І з’явився їм Ангел Господній, і сяйво слави Господньої пролилося на них. Страх охопив пастухів.</p>
+<p class="v"><sup>10</sup>Та Ангел сказав їм: «Не бійтеся, я приніс вам добру звістку, яка дасть велику радість людям.</p>
+<p class="v"><sup>11</sup>Тому що сьогодні в місті Давидовім народився для вас Спаситель — Христос Господь.</p>
+<p class="v"><sup>12</sup>І знак вам буде такий: ви знайдете в яслах Дитину, загорнуту у полотно».</p>
+<p class="v"><sup>13</sup>Раптом до Ангела приєдналася сила-силенна інших Ангелів, які славили Бога зі словами:</p>
+<p class="v"><sup>14</sup>«Слава Господу на небесах, і хай мир панує на землі між людьми, які Богу милі».</p>
+<p class="dir">Після слів ангелів одразу вступає хор.</p>
+</div></div>
+
+<section class="song" id="s4"><div class="num">4</div><div><h2>Спас родивсь</h2><div class="note">хор, мінус</div></div></section>
+
+<div class="blk" data-who="Анатолій"><div class="hd"><span class="kind">Слово й молитва</span><span class="who">Анатолій</span></div><div class="txt">
+<p>Ангел сказав пастухам: «Я звіщаю вам велику радість, яка буде для всього народу». Не для тих, у кого все добре. Не для ідеальних. Для всіх.</p>
+<p>Біблія називає Ісуса ім'ям Еммануїл. Це означає «Бог з нами». Різдво — це не просто красива історія. Це про те, що Бог не залишився десь далеко. Він прийшов близько, став одним із нас. Не тому, що ми цього заслужили, а тому, що Він нас любить.</p>
+<p>Цього року в багатьох за святковим столом буде порожнє місце. Хтось далеко від дому, хтось на фронті, хтось уже не повернеться. І саме в таку темну, тривожну ніч Бог прийшов у світ, щоб бути поруч. У нашій втомі, у страху, у чеканні.</p>
+<p>Давайте на хвилину згадаємо тих, кого нам зараз бракує.</p>
+<p class="dir">Тиша, 10–15 секунд.</p>
+<p>Боже, будь поруч із кожним, хто сьогодні тут. Обійми тих, хто чекає своїх рідних. Бережи наших захисників. Утіш тих, хто втратив близьких. І подаруй мир — у наших серцях і на нашій землі. Амінь.</p>
+</div></div>
+
+<section class="song" id="s5"><div class="num">5</div><div><h2>Гей, веселіться</h2><div class="note">ф-но, скрипка, гітара</div></div></section>
+
+<div class="blk" data-who="Олексій"><div class="hd"><span class="kind">Читання 3</span><span class="who">Олексій</span><span class="cue">тихо гітара</span></div><div class="txt">
+<div class="ref">Луки 2:15–20</div>
+<p class="v"><sup>15</sup>Коли Ангели залишили пастухів і повернулися на небо, пастухи заговорили між собою: «Ходімо до Віфлеєма й подивимося на те, що там сталось, про що Господь дав нам знати».</p>
+<p class="v"><sup>16</sup>Тож вони поспішили й знайшли Марію з Йосипом і Дитиною, Яка лежала в яслах.</p>
+<p class="v"><sup>17</sup>Побачивши Немовля, пастухи всім розповіли про звістку, яку вони одержали про цю Дитину.</p>
+<p class="v"><sup>18</sup>І розказана ними історія дивувала всіх, хто чув її.</p>
+<p class="v"><sup>19</sup>Марія ж, мов скарб, збирала все це й складала в своєму серці.</p>
+<p class="v"><sup>20</sup>А пастухи повернулися додому, хвалячи й прославляючи Бога за все те, що вони почули й побачили — точнісінько так, як було їм сказано.</p>
+</div></div>
+
+<section class="song" id="s6"><div class="num">6</div><div><h2>Радій, земле</h2><div class="note">мінус · музиканти тримають інструменти напоготові</div></div></section>
+
+<section class="song" id="s7"><div class="num">7</div><div><h2>Нова радість стала</h2><div class="note">ф-но, скрипка, гітара · вступ одразу після мінусу</div></div></section>
+
+<div class="blk" data-who="Олексій"><div class="hd"><span class="kind">Прощання</span><span class="who">Олексій</span></div><div class="txt">
+<p>Дякуємо, що були з нами!</p>
+<p class="call">Христос народився!</p>
+<p class="all"><b>Усі:</b>Славімо Його!</p>
+<p>З Різдвом вас!</p>
+</div></div>
+
+<p class="end">Кінець сценарію</p>
+</main>
+
+<script>
+{
+const root=document.documentElement,b=document.body;
+const songs=[...document.querySelectorAll('.song')];
+const nav=document.getElementById('nav');
+nav.innerHTML=songs.map(s=>`<a href="#${s.id}" title="${s.querySelector('h2').textContent}">${s.querySelector('.num').textContent}. ${s.querySelector('h2').textContent}</a>`).join('');
+const links=[...nav.querySelectorAll('a')];
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let fs=+get('rz-fs')||19;
+const applyFs=()=>root.style.setProperty('--fs',fs+'px');
+applyFs();
+document.getElementById('fs-up').addEventListener('click',()=>{fs=Math.min(30,fs+2);applyFs();set('rz-fs',fs)});
+document.getElementById('fs-dn').addEventListener('click',()=>{fs=Math.max(15,fs-2);applyFs();set('rz-fs',fs)});
+const whoBtns=[...document.querySelectorAll('[data-who]')].filter(e=>e.tagName==='BUTTON');
+const blks=[...document.querySelectorAll('.blk')];
+const applyWho=w=>{
+  whoBtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.who===w)));
+  b.classList.toggle('f',!!w);
+  blks.forEach(k=>k.classList.toggle('mine',!!w&&k.dataset.who===w));
+  set('rz-who',w);
+};
+whoBtns.forEach(x=>x.addEventListener('click',()=>applyWho(x.dataset.who)));
+applyWho(get('rz-who')||'');
+const io=new IntersectionObserver(es=>{
+  for(const e of es)if(e.isIntersecting){
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+    const a=nav.querySelector('a.on');if(a)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:'smooth'});
+  }
+},{rootMargin:'-130px 0px -60% 0px'});
+songs.forEach(s=>io.observe(s));
+let lock=null;
+const wake=async()=>{try{if('wakeLock' in navigator)lock=await navigator.wakeLock.request('screen')}catch(e){}};
+document.addEventListener('click',()=>{if(!lock)wake()},{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&lock)wake()});
+}
+</script>
+</body>
+</html>
